@@ -2,6 +2,9 @@
 name: epic-draft
 description: Use when the owner asks to draft, split, or outline an epic or a large piece of work into tasks before any of them is planned; not for writing a plan, task sub-tasks, or code.
 disable-model-invocation: true
+license: MIT
+metadata:
+  author: Airton Ponce @tonanywhere
 ---
 
 # Epic draft

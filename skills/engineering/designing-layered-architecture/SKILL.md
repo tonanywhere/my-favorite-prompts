@@ -1,6 +1,9 @@
 ---
 name: designing-layered-architecture
 description: Use when designing or reviewing a project's module structure, deciding where a dependency belongs, introducing dependency injection, or checking that layers and dependencies stay acyclic.
+license: MIT
+metadata:
+  author: Airton Ponce @tonanywhere
 ---
 
 # Designing Layered Architecture

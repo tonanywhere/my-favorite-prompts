@@ -1,6 +1,9 @@
 ---
 name: diagramming-architecture
 description: Use when drawing, editing, or reviewing an architecture diagram (module dependency graph or data-flow diagram, Mermaid or SVG), when code changes seem to call for a diagram update, or when a review finding says a diagram misses or misdraws edges.
+license: MIT
+metadata:
+  author: Airton Ponce @tonanywhere
 ---
 
 # Diagramming Architecture

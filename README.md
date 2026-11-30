@@ -26,3 +26,6 @@ To use one, copy or link its folder into `~/.agents/skills/`. Each skill is self
 - `docs/using-skills.md` says [which skill to run, and when](docs/using-skills.md).
 - [`LOCAL_NOTES.md`](LOCAL_NOTES.md) covers my setup: bootstrap, upstream checkouts and where files are linked from.
 
+## License
+
+Original skills are MIT licensed; see [LICENSE](LICENSE). `task-breakdown` is Apache-2.0 and carries its own license file. Skills copied from other projects (`herdr`, `herdr-agent-guide`, `browser-use`, `claude-concil` and the other `ai-memory-*` skills) belong to their authors and keep their upstream terms.
