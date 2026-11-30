@@ -24,7 +24,7 @@ When the user refers to a folder without a full path, resolve using these mappin
 
 ## Communication Rules
 
-- Be concise. Provide supporting details when asked.
+- Be concise. When asking the user to decide, lead with the decision and your recommended default, then at most one short table. Give supporting details when asked.
 
 ---
 
