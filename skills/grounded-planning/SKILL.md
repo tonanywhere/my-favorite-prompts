@@ -28,9 +28,9 @@ this chat.
    run, mark the plan `Status: draft` and list the check as blocking in the
    rundown; the implementer never runs it.
 5. Write the plan in the shape below and save it where the project keeps
-   agent plans (for example `.agents/plans/<name>.md`). One file is one task;
-   an epic is several independently mergeable tasks and belongs to
-   `epic-draft`.
+   agent plans (for example `.agents/plans/<name>.md`). When the work holds
+   several independently mergeable tasks, keep one plan and name the tasks in
+   Phases; `task-breakdown` splits it into task files.
 6. Send the rundown: the path, the decisions in a few lines, and each
    decision the owner must make, with your recommendation.
 
