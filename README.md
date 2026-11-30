@@ -1,56 +1,28 @@
 # my-favorite-prompts
 
-Personal AI workspace for prompts, agents, and skills.
+Agent skills for planning, committing and architecture work, plus the prompts and agents behind my own setup. Skills use the `SKILL.md` format; I run them with Codex, Claude Code, OMP and Pi.
+
+## Skills worth taking
+
+| Skill | Use it when |
+| --- | --- |
+| [`grounded-planning`](skills/engineering/grounded-planning/SKILL.md) | You want a plan before coding: scope, decisions, facts checked first, and phases that end at a gate with a smoke test. |
+| [`task-breakdown`](skills/engineering/task-breakdown/SKILL.md) | A saved plan needs splitting into a task file, or an epic with one task file and branch per user story. |
+| [`atomic-git-commits`](skills/engineering/atomic-git-commits/SKILL.md) | You want Conventional Commits and one purpose per commit, staging exactly the current group. |
+| [`code-comments`](skills/engineering/code-comments/SKILL.md) | You are deciding whether a comment earns its place. `seek-and-destroy` sweeps a whole codebase. |
+| [`designing-layered-architecture`](skills/engineering/designing-layered-architecture/SKILL.md) | You are shaping module structure, placing a dependency, or keeping layers acyclic. |
+| [`diagramming-architecture`](skills/engineering/diagramming-architecture/SKILL.md) | You are drawing or reviewing a Mermaid or SVG dependency or data-flow diagram. |
+
+To use one, copy or link its folder into `~/.agents/skills/`. Each skill is self-contained. `grounded-planning` and `task-breakdown` only run when you invoke them (`/grounded-planning`). [`docs/using-skills.md`](docs/using-skills.md) says which skill to run, and when.
 
 ## Layout
 
-- `prompts/` for reusable prompt fragments
-- `agents/` for agent definitions used by Pi presets
-- `skills/` for local Codex skills
-- `agents-skills/` for generated links to local and third-party skills
-- `docs/` for human guides: [`using-skills.md`](docs/using-skills.md) says which skill to run, and when
-- [`superpowers/`](https://github.com/obra/superpowers) for the upstream Superpowers checkout
-- [`lambdatest-agent-skills/`](https://github.com/LambdaTest/agent-skills) for the upstream LambdaTest agent skills checkout
-- [`impeccable/`](https://github.com/pbakaus/impeccable) for the upstream Impeccable checkout
-- [`steipete-agent-scripts/`](https://github.com/steipete/agent-scripts) for the upstream agent scripts checkout
-- [`mattpocock-skills/`](https://github.com/mattpocock/skills) for the upstream Matt Pocock skills checkout
+- `skills/` holds my skills, grouped by category:
+  - `engineering/`: planning, commits, code and architecture.
+  - `ai-memory/`: working with [ai-memory](https://github.com/akitaonrails/ai-memory).
+  - `agent-ops/`: running and reviewing coding agents.
+  - `personal/`: specific to my machine; read them as examples, not as drop-ins.
+- `prompts/` and `agents/` hold the global prompts and agent definitions I link into my tools.
+- `docs/using-skills.md` says [which skill to run, and when](docs/using-skills.md).
+- [`LOCAL_NOTES.md`](LOCAL_NOTES.md) covers my setup: bootstrap, upstream checkouts and where files are linked from.
 
-## Setup
-
-Bootstrap the managed upstream checkouts and skill links with:
-
-```bash
-./bootstrap.sh
-```
-
-1. This clones or updates the managed upstream directories
-2. Links local and selected third-party skills into `agents-skills/`
-3. Links `agents-skills/` into `~/.agents/skills`
-
-Bootstrap currently installs all Superpowers skills, LambdaTest's
-`rspec-skill`, Impeccable's agent skill, and these Matt Pocock skills:
-`codebase-design`, `domain-modeling`, `prototype`, `research`, `wizard`,
-`handoff`, `teach`, `wait-what`, and `writing-for-agents`. It clones Steipete's checkout
-for future use but does not install its skills yet.
-
-## Updating Upstreams
-
-Update the upstream checkouts with:
-
-```bash
-git -C superpowers fetch --prune origin
-git -C superpowers switch local-custom
-git -C superpowers rebase origin/main
-git -C lambdatest-agent-skills pull --ff-only origin main
-git -C impeccable pull --ff-only origin main
-git -C steipete-agent-scripts pull --ff-only origin main
-git -C mattpocock-skills fetch --prune origin
-git -C mattpocock-skills switch local-custom
-git -C mattpocock-skills rebase origin/main
-```
-
-If you add or rename local skills, keep them under `skills/<category>/<name>/SKILL.md`.
-Path-customized Matt skills are maintained as commits on the
-`mattpocock-skills/local-custom` branch.
-The `agents-skills/` directory is created by `bootstrap.sh` and tracked in Git,
-so it records which skills are linked at user level.

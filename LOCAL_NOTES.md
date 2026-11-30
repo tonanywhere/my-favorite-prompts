@@ -1,5 +1,66 @@
 # Local workspace notes
 
+## Bootstrap
+
+```bash
+./bootstrap.sh
+```
+
+1. Clones or updates the managed upstream checkouts.
+2. Links local and selected third-party skills into `agents-skills/`, flat by
+   name. Local skills live in `skills/<category>/<name>/`; the category does
+   not appear in the link name.
+3. Links `agents-skills/` into `~/.agents/skills`.
+
+It installs all Superpowers skills, LambdaTest's `rspec-skill`, Impeccable's
+agent skill, Ponytail's skills, `inference-optimisation`, and these Matt Pocock
+skills: `codebase-design`, `domain-modeling`, `prototype`, `research`, `wizard`,
+`handoff`, `teach`, `wait-what` and `writing-for-agents`. It clones Steipete's
+checkout for future use but does not install its skills yet.
+
+`agents-skills/` is tracked in Git on purpose: it records which skills are
+linked at user level.
+
+## Upstream checkouts
+
+| Directory | Upstream | Updating |
+| --- | --- | --- |
+| `superpowers/` | [obra/superpowers](https://github.com/obra/superpowers) | local patches, below |
+| `mattpocock-skills/` | [mattpocock/skills](https://github.com/mattpocock/skills) | local patches, below |
+| `ponytail/` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | local patches, below |
+| `inference-optimisation-skill/` | [sybil-solutions/inference-optimisation-skill](https://github.com/sybil-solutions/inference-optimisation-skill) | unpatched, below |
+| `lambdatest-agent-skills/` | [LambdaTest/agent-skills](https://github.com/LambdaTest/agent-skills) | unpatched |
+| `impeccable/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | unpatched |
+| `steipete-agent-scripts/` | [steipete/agent-scripts](https://github.com/steipete/agent-scripts) | unpatched |
+
+Update the unpatched LambdaTest, Impeccable and Steipete checkouts with:
+
+```bash
+git -C lambdatest-agent-skills pull --ff-only origin main
+git -C impeccable pull --ff-only origin main
+git -C steipete-agent-scripts pull --ff-only origin main
+```
+
+## Where files are linked from
+
+| Link | Target in this repo |
+| --- | --- |
+| `~/.agents/skills`, `~/.claude/skills-symlink` | `agents-skills/` |
+| `~/.agents/AGENTS.md`, `~/.claude/CLAUDE.md` | `prompts/AGENTS.md` |
+| `~/.codex/AGENTS.md` | `prompts/CODEX_AGENTS.md` |
+| `~/.pi/agent/APPEND_SYSTEM.md` | `prompts/PI_APPEND_SYSTEM.md` |
+| `~/.pi/agent/skills/atomic-git-commits` | `skills/engineering/atomic-git-commits` |
+| `~/.pi/agent/skills/my-ai-server-navigation` | `skills/personal/my-ai-server-navigation` |
+| `~/.agents/ne-skills/autonomous-git-commits` | `skills/engineering/autonomous-git-commits`, excluded from `agents-skills/` by `bootstrap.sh` |
+
+The Pi presets load `agents/driver-agent.md` and `agents/small-generic.md`, and
+lazygit loads `prompts/commit-message-prompt.md`. Those references live in my
+dotfiles repository.
+
+When a skill moves between categories, repoint the two Pi links and the
+`ne-skills` link by hand and update the absolute skill paths in the dotfiles
+Codex config. `bootstrap.sh` only rebuilds `agents-skills/`.
+
 ## Superpowers custom commits
 
 Keep `superpowers/main` aligned with upstream and maintain personal changes as a
