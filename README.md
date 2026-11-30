@@ -28,4 +28,4 @@ To use one, copy or link its folder into `~/.agents/skills/`. Each skill is self
 
 ## License
 
-Original skills are MIT licensed; see [LICENSE](LICENSE). `task-breakdown` is Apache-2.0 and carries its own license file. Skills copied from other projects (`herdr`, `herdr-agent-guide`, `browser-use`, `claude-concil` and the other `ai-memory-*` skills) belong to their authors and keep their upstream terms.
+Original skills are MIT licensed; see [LICENSE](LICENSE). `task-breakdown` is Apache-2.0 and carries its own license file. Skills copied from other projects (`herdr`, `herdr-agent-guide`, `browser-use` and the other `ai-memory-*` skills) belong to their authors and keep their upstream terms.
