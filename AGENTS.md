@@ -35,7 +35,7 @@ local-patch branches, rebase workflow, and repository-specific exceptions.
   that is not a project artifact.
 
 ## Build, Test, and Development Commands
-- `./bootstrap.sh`: clones/updates all managed upstream checkouts, builds the generated `agents-skills/` links, links it into `~/.agents/skills`, and links custom OpenCode skills into `~/.opencode/skills`.
+- `./bootstrap.sh`: clones/updates all managed upstream checkouts, builds the generated `agents-skills/` links, and links it into `~/.agents/skills`.
 - `./flatten_superpowers.sh`: creates/refreshes symlinks from `superpowers/skills/*` into generated `agents-skills/`.
 - `git -C superpowers fetch --prune origin`: refreshes upstream refs; rebase `local-custom` manually as documented in `LOCAL_NOTES.md`.
 - `git -C lambdatest-agent-skills pull --ff-only origin main`: updates the upstream checkout without merge commits.

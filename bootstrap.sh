@@ -12,7 +12,6 @@ INFERENCE_OPTIMISATION_SKILL_DIR="$ROOT/inference-optimisation-skill"
 SKILLS_DIR="$ROOT/skills"
 AGENTS_SKILLS_DIR="$ROOT/agents-skills"
 AGENTS_SKILLS="$HOME/.agents/skills"
-OPENCODE_AGENTS_SKILLS="$HOME/.opencode/skills"
 EXCLUDED_SKILLS=(
   autonomous-git-commits
 )
@@ -117,9 +116,5 @@ done
 
 mkdir -p "$HOME/.agents"
 ln -sfn "$AGENTS_SKILLS_DIR" "$AGENTS_SKILLS"
-
-# syslink custom opencode skills
-mkdir -p "$OPENCODE_AGENTS_SKILLS"
-ln -sfn "$IMPECCABLE_DIR/.opencode/skills/impeccable" "$OPENCODE_AGENTS_SKILLS/impeccable"
 
 echo "Skills linked into Codex at $AGENTS_SKILLS"

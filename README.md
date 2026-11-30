@@ -27,7 +27,6 @@ Bootstrap the managed upstream checkouts and skill links with:
 1. This clones or updates the managed upstream directories
 2. Links local and selected third-party skills into `agents-skills/`
 3. Links `agents-skills/` into `~/.agents/skills`
-4. Exposes custom OpenCode skills in `~/.opencode/skills`.
 
 Bootstrap currently installs all Superpowers skills, LambdaTest's
 `rspec-skill`, Impeccable's agent skill, and these Matt Pocock skills:

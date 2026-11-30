@@ -18,7 +18,6 @@ Turn concrete agent failures into small, durable instruction changes. Investigat
    Identify the reported drift, the affected agent or skill, and the artifact to inspect: session ID, session export, commit, project directory, agent file, `AGENTS.md`, skill, model config, or review comment.
 
 2. **Gather primary evidence before diagnosing.**
-   - If the request involves OpenCode sessions, use the `opencode-session-investigation` skill.
    - Read parent sessions and relevant subsessions when the drift may have happened in a delegated agent.
    - Read the current agent, skill, `AGENTS.md`, or config files before suggesting changes to them.
    - For commit-based feedback, inspect the commit diff and any touched instructions or tests that explain the pattern.
