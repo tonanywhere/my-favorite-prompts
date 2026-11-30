@@ -42,8 +42,8 @@ every project.
 | published on `skills.omp.sh` | `omp skill install -g <pkg>`; no checkout, nothing to link |
 | multi-skill repo shipped as a plugin | `omp plugin link <path>` |
 | multi-skill repo, or one you will reuse | checkout at repo root (below) |
-| one skill folder, no local patches, one-off | copy into `skills/<name>/`, auto-linked |
-| authored here | `skills/<name>/` plus `license` and `metadata.author` frontmatter |
+| one skill folder, no local patches, one-off | copy into `skills/<category>/<name>/`, auto-linked |
+| authored here | `skills/<category>/<name>/` plus `license` and `metadata.author` frontmatter |
 
 For a GitHub repo, clone it and link it. `omp skill install` takes Skillshare
 registry specs (`@scope/name`) or a local directory, and with `-g` it writes the

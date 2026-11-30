@@ -2,8 +2,8 @@
 # Scan RSpec examples for multiple expect(...) calls.
 #
 # Usage:
-#   ruby skills/verify-specs/scripts/ruby/expectation_count_audit.rb spec/path/example_spec.rb
-#   ruby skills/verify-specs/scripts/ruby/expectation_count_audit.rb --all
+#   ruby scripts/ruby/expectation_count_audit.rb spec/path/example_spec.rb
+#   ruby scripts/ruby/expectation_count_audit.rb --all
 
 require "optparse"
 

@@ -16,10 +16,12 @@ Review spec code against Better Specs and return concrete, file-specific finding
 
 Pick the audit scripts by the spec file's language. The two families report the same format.
 
+Script paths are relative to this skill's directory.
+
 | Specs | Run audits with | `--all` scans |
 |---|---|---|
-| RSpec (`*_spec.rb`) | `ruby skills/verify-specs/scripts/ruby/<audit>.rb` | `spec/**/*_spec.rb` |
-| TypeScript/JavaScript (`*.test.ts`, `*.spec.ts`, `.js`/`.mjs`/`.tsx`) | `node --experimental-strip-types skills/verify-specs/scripts/ts/<audit>.ts` | `**/*.{test,spec}.*`, skipping `node_modules` |
+| RSpec (`*_spec.rb`) | `ruby scripts/ruby/<audit>.rb` | `spec/**/*_spec.rb` |
+| TypeScript/JavaScript (`*.test.ts`, `*.spec.ts`, `.js`/`.mjs`/`.tsx`) | `node --experimental-strip-types scripts/ts/<audit>.ts` | `**/*.{test,spec}.*`, skipping `node_modules` |
 
 A run that reports `0 file(s)` on specs you know exist means the wrong family ran; switch scripts rather than treating it as a pass.
 
@@ -47,8 +49,8 @@ Treat this as a spec review, not a generic style pass. Prioritize problems that 
 Before applying any other checklist items, run the audit script for the spec's language (see [Language Routing](#language-routing)) against the specific spec file under review:
 
 ```bash
-ruby skills/verify-specs/scripts/ruby/condition_word_audit.rb spec/path/example_spec.rb
-node --experimental-strip-types skills/verify-specs/scripts/ts/condition_word_audit.ts test/example.test.ts
+ruby scripts/ruby/condition_word_audit.rb spec/path/example_spec.rb
+node --experimental-strip-types scripts/ts/condition_word_audit.ts test/example.test.ts
 ```
 
 For whole-project reviews only, pass `--all` instead of a path.
@@ -68,8 +70,8 @@ The script flags candidate `it`/`specify` (and `test`) descriptions containing `
 Before applying any other checklist items, run the expectation count audit for the spec's language against the specific spec file under review:
 
 ```bash
-ruby skills/verify-specs/scripts/ruby/expectation_count_audit.rb spec/path/example_spec.rb
-node --experimental-strip-types skills/verify-specs/scripts/ts/expectation_count_audit.ts test/example.test.ts
+ruby scripts/ruby/expectation_count_audit.rb spec/path/example_spec.rb
+node --experimental-strip-types scripts/ts/expectation_count_audit.ts test/example.test.ts
 ```
 
 For whole-project reviews only, pass `--all` instead of a path.

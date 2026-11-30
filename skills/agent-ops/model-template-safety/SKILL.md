@@ -75,10 +75,10 @@ Unsafe until proven otherwise:
 - previous session transcripts
 - shell output that prints tokenizer JSON
 
-Prefer approved helper scripts that escape sensitive strings before printing:
+Prefer approved helper scripts that escape sensitive strings before printing (script paths are relative to this skill's directory):
 
 ```bash
-ruby skills/model-template-safety/scripts/safe_tokenizer_json.rb models/smollm2/tokenizer_config.json
+ruby scripts/safe_tokenizer_json.rb models/smollm2/tokenizer_config.json
 ```
 
 Use `safe_tokenizer_json.rb PATH [KEY ...]` to inspect tokenizer/config JSON keys. It prints escaped values and added-token decoder entries without raw delimiter bytes.
@@ -86,7 +86,7 @@ Use `safe_tokenizer_json.rb PATH [KEY ...]` to inspect tokenizer/config JSON key
 For task files or docs that contain raw template examples, use targeted search and escaped output:
 
 ```bash
-ruby skills/model-template-safety/scripts/safe_text_search.rb tasks/task-9.1-generation-service-v3.md
+ruby scripts/safe_text_search.rb tasks/task-9.1-generation-service-v3.md
 ```
 
 Use `safe_text_search.rb PATH [TERM ...]` for task docs, prompt files, source files, and session exports. With no terms, it searches common template, tokenizer, prompt, generation, and cache-contract words.

@@ -2,8 +2,8 @@
 # Scan RSpec example descriptions for BDD structure-smell keywords.
 #
 # Usage:
-#   ruby skills/verify-specs/scripts/ruby/condition_word_audit.rb spec/path/example_spec.rb
-#   ruby skills/verify-specs/scripts/ruby/condition_word_audit.rb --all
+#   ruby scripts/ruby/condition_word_audit.rb spec/path/example_spec.rb
+#   ruby scripts/ruby/condition_word_audit.rb --all
 
 require "optparse"
 

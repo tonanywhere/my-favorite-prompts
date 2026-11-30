@@ -2,8 +2,8 @@
 // Scan node:test / Vitest / Jest examples for more than one assertion call.
 //
 // Usage:
-//   node --experimental-strip-types skills/verify-specs/scripts/ts/expectation_count_audit.ts test/example.test.ts
-//   node --experimental-strip-types skills/verify-specs/scripts/ts/expectation_count_audit.ts --all
+//   node --experimental-strip-types scripts/ts/expectation_count_audit.ts test/example.test.ts
+//   node --experimental-strip-types scripts/ts/expectation_count_audit.ts --all
 import { examples, specFiles } from "./spec_examples.ts";
 
 // assert(...), assert.equal(...), t.assert.ok(...), expect(...)

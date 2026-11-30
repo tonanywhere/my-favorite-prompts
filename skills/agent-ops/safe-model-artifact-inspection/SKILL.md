@@ -38,10 +38,10 @@ Then use targeted escaped-output commands. Do not raw-read broad ranges from tok
 
 ## Default Model Artifact Report
 
-For a model directory, use the blessed contract reporter first:
+For a model directory, use the blessed contract reporter first (script paths are relative to this skill's directory):
 
 ```bash
-ruby skills/safe-model-artifact-inspection/scripts/model_artifact_report.rb MODEL_DIR --format both
+ruby scripts/model_artifact_report.rb MODEL_DIR --format both
 ```
 
 This emits a safe Markdown report followed by fenced JSON. It discovers known tokenizer/config files, the first ONNX file, external ONNX data files, static tokenizer facts, ONNX metadata when available, inferred KV-cache facts, bounded runtime probe results, and risks. It reports placeholders, token IDs, byte arrays, escaped strings, and provenance fields; it must not print raw chat/control token strings.
@@ -55,7 +55,7 @@ Use `--no-probes` only when runtime probing is unavailable or too expensive. Use
 Use JSON parsing and escape delimiter bytes before printing:
 
 ```bash
-ruby skills/safe-model-artifact-inspection/scripts/safe_model_json.rb PATH_TO_JSON
+ruby scripts/safe_model_json.rb PATH_TO_JSON
 ```
 
 Use `safe_model_json.rb PATH [KEY ...]` for tokenizer/config JSON. With no keys, it prints common model, tokenizer, context, token ID, template, and added-token fields.
@@ -65,7 +65,7 @@ Use `safe_model_json.rb PATH [KEY ...]` for tokenizer/config JSON. With no keys,
 Print only relevant lines, after escaping risky bytes:
 
 ```bash
-ruby skills/safe-model-artifact-inspection/scripts/safe_text_search.rb PATH_TO_TEXT_FILE
+ruby scripts/safe_text_search.rb PATH_TO_TEXT_FILE
 ```
 
 Use `safe_text_search.rb PATH [TERM ...]` for task docs, prompt files, source files, and session exports. With no terms, it searches common tokenizer, prompt, generation, ONNX, and cache-contract words.
@@ -75,7 +75,7 @@ Use `safe_text_search.rb PATH [TERM ...]` for task docs, prompt files, source fi
 ONNX input/output names and shapes are usually safe to print if they do not contain raw template tokens:
 
 ```bash
-ruby skills/safe-model-artifact-inspection/scripts/onnx_metadata.rb PATH_TO_ONNX
+ruby scripts/onnx_metadata.rb PATH_TO_ONNX
 ```
 
 Summarize as input names, output names, tensor ranks, dtypes, and shapes. For cache tensors, report layer count, key/value naming pattern, rank, and empty-cache shape.

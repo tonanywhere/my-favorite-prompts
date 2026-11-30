@@ -49,8 +49,8 @@ git -C mattpocock-skills switch local-custom
 git -C mattpocock-skills rebase origin/main
 ```
 
-If you add or rename local skills, keep them under `skills/<name>/SKILL.md`.
+If you add or rename local skills, keep them under `skills/<category>/<name>/SKILL.md`.
 Path-customized Matt skills are maintained as commits on the
 `mattpocock-skills/local-custom` branch.
-The generated `agents-skills/` directory is created by `bootstrap.sh` and is
-ignored by Git.
+The `agents-skills/` directory is created by `bootstrap.sh` and tracked in Git,
+so it records which skills are linked at user level.

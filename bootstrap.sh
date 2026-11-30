@@ -107,11 +107,13 @@ for skill in "$PONYTAIL_DIR"/skills/*/; do
 done
 
 # Link local skills last so local overrides win over upstream skill names.
-for skill in "$SKILLS_DIR"/*; do
-  [[ -d "$skill" ]] || continue
+# Skills live in skills/<category>/<name>; agents-skills/ stays flat.
+for skill in "$SKILLS_DIR"/*/*/; do
+  [[ -f "$skill/SKILL.md" ]] || continue
+  skill="${skill%/}"
   name="${skill##*/}"
   is_excluded_skill "$name" && continue
-  ln -sfn "../skills/$name" "$AGENTS_SKILLS_DIR/$name"
+  ln -sfn "../${skill#"$ROOT"/}" "$AGENTS_SKILLS_DIR/$name"
 done
 
 mkdir -p "$HOME/.agents"

@@ -2,8 +2,8 @@
 // Scan node:test / Vitest / Jest example names for BDD structure-smell keywords.
 //
 // Usage:
-//   node --experimental-strip-types skills/verify-specs/scripts/ts/condition_word_audit.ts test/example.test.ts
-//   node --experimental-strip-types skills/verify-specs/scripts/ts/condition_word_audit.ts --all
+//   node --experimental-strip-types scripts/ts/condition_word_audit.ts test/example.test.ts
+//   node --experimental-strip-types scripts/ts/condition_word_audit.ts --all
 import { examples, specFiles } from "./spec_examples.ts";
 
 const TRIGGERS: Record<string, string> = {

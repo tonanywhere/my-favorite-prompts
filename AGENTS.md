@@ -5,7 +5,7 @@ This repository is a prompt, skill and agents workspace, not a compiled app.
 
 - `prompts/`: reusable prompt fragments (`*.md`).
 - `agents/`: agent definitions used by Pi presets.
-- `skills/`: local skills, one per folder (`skills/<skill-name>/SKILL.md`).
+- `skills/`: local skills grouped by category (`skills/<category>/<skill-name>/SKILL.md`).
 - `agents-skills/`: generated links to local and selected third-party skills.
 
 Upstream checkouts are used as a linked dependency;
