@@ -21,7 +21,7 @@ Assume `git diff -- config/features.conf` shows two separate hunks:
 Stage only the first hunk:
 
 ```bash
-/home/airtonp/.pi/agent/skills/autonomous-git-commits/scripts/stage-hunk.sh \
+~/.pi/agent/skills/autonomous-git-commits/scripts/stage-hunk.sh \
   config/features.conf 'feature_alpha=true'
 ```
 
@@ -43,7 +43,7 @@ Assume `git diff -- aliases` shows two separate hunks:
 Stage only the `alias ll=` hunk:
 
 ```bash
-/home/airtonp/.pi/agent/skills/autonomous-git-commits/scripts/stage-hunk.sh \
+~/.pi/agent/skills/autonomous-git-commits/scripts/stage-hunk.sh \
   aliases 'alias ll='
 ```
 
@@ -71,7 +71,7 @@ Use `style=dark` to identify only the theme hunk. Quote the path because it
 contains a space:
 
 ```bash
-/home/airtonp/.pi/agent/skills/autonomous-git-commits/scripts/stage-hunk.sh \
+~/.pi/agent/skills/autonomous-git-commits/scripts/stage-hunk.sh \
   'editor settings.conf' 'style=dark'
 ```
 

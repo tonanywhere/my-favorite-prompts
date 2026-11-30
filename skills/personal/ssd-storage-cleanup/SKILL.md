@@ -70,7 +70,7 @@ Treat `missing`, `unavailable`, and `unreadable` rows as audit results. Do not c
 After the initial report, look for additional cleanup opportunities. Inspect filesystem-level consumers and application-specific caches that the script does not name:
 
 ```bash
-du -x -h --max-depth=1 /home/airtonp /var /opt /tmp 2>/dev/null | sort -h
+du -x -h --max-depth=1 ~ /var /opt /tmp 2>/dev/null | sort -h
 ```
 
 For every new large path, identify its owner, active users, retention policy, and exact cleanup command before proposing or running a mutation. Keep new findings separate from confirmed candidates.
@@ -123,7 +123,7 @@ Project dependencies and build outputs are not routine cache cleanup. Audit them
 Inventory JavaScript dependencies across the named workspace roots:
 
 ```bash
-find /home/airtonp/code/open-source /home/airtonp/code/ton-anywhere \
+find ~/code/open-source ~/code/ton-anywhere \
   -type d -name node_modules -prune -exec du -sh {} + | sort -h
 ```
 
@@ -136,7 +136,7 @@ There is no universal root command that safely removes every `node_modules`. Aft
 Audit Rust and JavaScript build output separately:
 
 ```bash
-find /home/airtonp/code/open-source /home/airtonp/code/ton-anywhere \
+find ~/code/open-source ~/code/ton-anywhere \
   -type d \( -name target -o -name dist \) -prune -exec du -sh {} + | sort -h
 ```
 
@@ -190,7 +190,7 @@ rustup toolchain list
 rustup show active-toolchain
 rustup override list
 rg -n --hidden --glob '!**/.git/**' --glob '!**/node_modules/**' --glob '!**/target/**' \
-  'nightly|stable|beta' /home/airtonp/code 2>/dev/null
+  'nightly|stable|beta' ~/code 2>/dev/null
 ps -eo pid=,user=,comm=,args= | rg '(^|/)(cargo|rustc|rustup)( |$)'
 ```
 

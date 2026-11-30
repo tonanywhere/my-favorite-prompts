@@ -6,9 +6,9 @@ set -o pipefail
 # This script only reads metadata and measures paths. It emits JSON Lines so a
 # failed or unavailable measurement remains machine-readable.
 
-OPEN_SOURCE_ROOT="${OPEN_SOURCE_ROOT:-/home/airtonp/code/open-source}"
-TON_ANYWHERE_ROOT="${TON_ANYWHERE_ROOT:-/home/airtonp/code/ton-anywhere}"
-HOME_DIR="${HOME:-/home/airtonp}"
+OPEN_SOURCE_ROOT="${OPEN_SOURCE_ROOT:-$HOME/code/open-source}"
+TON_ANYWHERE_ROOT="${TON_ANYWHERE_ROOT:-$HOME/code/ton-anywhere}"
+HOME_DIR="$HOME"
 
 json_escape() {
 	local value=$1

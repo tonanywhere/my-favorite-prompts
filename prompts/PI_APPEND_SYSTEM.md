@@ -2,10 +2,10 @@
 
 When the user refers to a folder without a full path, resolve using these mappings:
 
-- "agents" => `/home/airtonp/code/ton-anywhere/my-favorite-prompts/agents/`
-- "prompts" => `/home/airtonp/code/ton-anywhere/my-favorite-prompts/prompts/`
-- "dotfiles" => `/home/airtonp/code/ton-anywhere/dotfiles`
-- "skills" => `/home/airtonp/code/ton-anywhere/my-favorite-prompts/skills/`
+- "agents" => `~/code/ton-anywhere/my-favorite-prompts/agents/`
+- "prompts" => `~/code/ton-anywhere/my-favorite-prompts/prompts/`
+- "dotfiles" => `~/code/ton-anywhere/dotfiles`
+- "skills" => `~/code/ton-anywhere/my-favorite-prompts/skills/`
 
 ---
 

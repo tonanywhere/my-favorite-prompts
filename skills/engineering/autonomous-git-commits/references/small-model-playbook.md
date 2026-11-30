@@ -78,7 +78,7 @@ Inspect `git diff -- <path>` for each file in the current commit group. Choose
 one staging command for each path:
 
 - **Selected hunk:** If the file has changes for different commit groups, run
-  `/home/airtonp/.pi/agent/skills/autonomous-git-commits/scripts/stage-hunk.sh <path> '<unique literal from the current hunk>'`.
+  `~/.pi/agent/skills/autonomous-git-commits/scripts/stage-hunk.sh <path> '<unique literal from the current hunk>'`.
   The helper stages one hunk and prints its staged diff. Run it before staging
   another change from that path. See the [usage examples](stage-hunk-examples.md).
 - **Whole file:** If every unstaged hunk belongs to the current commit group,
