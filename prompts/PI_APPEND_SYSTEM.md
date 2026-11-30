@@ -4,7 +4,6 @@ When the user refers to a folder without a full path, resolve using these mappin
 
 - "agents" => `/home/airtonp/code/ton-anywhere/my-favorite-prompts/agents/`
 - "prompts" => `/home/airtonp/code/ton-anywhere/my-favorite-prompts/prompts/`
-- "metaprompts" => `/home/airtonp/code/ton-anywhere/my-favorite-prompts/metaprompt/`
 - "dotfiles" => `/home/airtonp/code/ton-anywhere/dotfiles`
 - "skills" => `/home/airtonp/code/ton-anywhere/my-favorite-prompts/skills/`
 
