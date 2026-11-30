@@ -85,4 +85,4 @@ A comment explaining how to use a module becomes its document — the module's R
 3. **What the caller must handle** — units, errors, side effects.
 4. **What it does not do** — boundaries worth stating, when they are non-obvious.
 
-In a project whose convention is doc comments (YARD, rustdoc, godoc), the convention's doc comment holds this instead of a separate file — see *Doc comments* in [SKILL.md](../SKILL.md).
+In a published library, the exported item's doc comment holds this instead of a separate file — see *Doc comments* in [SKILL.md](../SKILL.md).

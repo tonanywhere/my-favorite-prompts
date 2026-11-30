@@ -151,4 +151,4 @@ client.fetch_batch(50)
 `fetch_batch` raises `TimeoutError` when the vendor does not answer within 30s.
 ````
 
-In a project whose convention is doc comments (YARD, rustdoc, godoc), the API usage goes into the doc comment instead of a separate file — see *Doc comments* in [SKILL.md](../SKILL.md).
+In a published library, the API usage goes into the exported item's doc comment instead of a separate file — see *Doc comments* in [SKILL.md](../SKILL.md).

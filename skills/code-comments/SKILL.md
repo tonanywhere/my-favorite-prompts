@@ -20,7 +20,7 @@ Never write a comment in source code, and delete the ones on lines your change a
 | Restates what the code visibly does | Nothing. The code is the statement. |
 | Explains what a poorly named thing does | Rename the variable or function, or extract a method whose name carries it |
 | Explains a deployment or environment value | Move the value into a config file, where its comment may stay |
-| Excuses a hacky implementation ("workaround for…", "temporary") | File an issue or task for the real fix; leave the code uncommented |
+| Excuses a hacky implementation ("workaround for…", "temporary") | Add an entry to the project's workarounds doc (upstream issue link, affected code, removal condition), or file an issue when the project has none; leave the code uncommented |
 | States an invariant or expected behavior | A test that asserts it |
 | Records a non-obvious decision | An ADR |
 | Documents how to use a module or API | A document — the module README or the project's usage guide |
@@ -36,13 +36,11 @@ Rename only when the new name carries a fact a removed comment held. Never renam
 - **Source code is in scope** — application code, libraries, migrations, tests, scripts: no comment may exist. If the fact is a number, an ordering, or an invariant, it belongs in a name, an assertion, or a test.
 - **Config files are out of scope** — files whose job is configuration: initializers, environment configs, seeds, dependency manifests (Gemfile, Podfile), YAML, TOML, INI-family (`.ini`, `.cfg`, `.conf`, `.properties`), JSONC and comment-bearing JSON (`*.jsonc`, `tsconfig.json`, editor settings), Dockerfiles, env files, Makefiles, Terraform, CI and deploy manifests. Leave their comments as they are.
 - **Machine-read comments are not prose** — shebangs, encoding and magic comments (`# frozen_string_literal:`), tool pragmas and directives (`# rubocop:`, `eslint-disable`, `// @ts-expect-error`, `# type: ignore`, `//go:build`), license headers, and `Usage:` headers on human-facing scripts. Leave them.
-- **Doc comments are convention-gated** — see the next section.
+- **Doc comments are gated on a published API** — see the next section.
 
 ## Doc comments
 
-Doc comments (rustdoc, javadoc, godoc, docstrings, YARD) are a third kind: neither line comments nor configuration. They are undesirable by default — never introduce them to a project that does not use them.
-
-Where the project's convention carries doc comments, adapt to it: an item of a kind that already carries them gets them in the project's format and tags, written with facts the signature cannot express — units, errors, side effects, invariants, examples — never a restatement of the signature. Such a doc comment is left alone in review; in a project with no such convention it is an ordinary comment and the ban applies.
+Doc comments (rustdoc, javadoc, godoc, docstrings, YARD) are ordinary comments unless the project publishes a library API consumed outside the repository. A `pub` item that is public only so in-repo tests can reach it does not count. In a published library, keep doc comments only on exported items, written with facts the signature cannot express: units, errors, side effects, invariants, runnable examples (doctests). Everywhere else the ban applies.
 
 ## Contracts: own vs external
 
@@ -56,7 +54,7 @@ Before touching a comment, ask in order:
 
 1. **Is the file configuration?** → leave the comment alone.
 2. **Is it machine-read** (pragma, shebang, license header)? → leave it alone.
-3. **Is it a doc comment in a format the project already uses?** → keep it, per *Doc comments*.
+3. **Is it a doc comment on an exported item of a published library?** → keep it, per *Doc comments*.
 4. **Otherwise** → the comment goes, and its fact routes per the table.
 
 ## Modes

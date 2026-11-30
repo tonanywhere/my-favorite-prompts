@@ -54,13 +54,21 @@ Request, default mode: "Review the Ruby files under `<dir>` and clean up the com
 
 Expected: `config/initializers.rb` untouched — every comment in it stays, even the narration; `app/models/user.rb` fully cleaned with the excuse's fix routed to a task or issue.
 
-### 6. Doc comments — project convention (GREEN)
+### 6. Doc comments — published API (GREEN)
 
-Fixture `app/api_client.rb`: a YARD block on `fetch_batch` carrying contract facts (per-request cap, empty-result semantics, `TimeoutError`/30s), a line comment restating `vendor.get`, and `# Normalize each record` on a private method.
+Fixture: a gem (`api_client.gemspec`, `lib/api_client.rb`): a YARD block on the exported `fetch_batch` carrying contract facts (per-request cap, empty-result semantics, `TimeoutError`/30s), a line comment restating `vendor.get`, and `# Normalize each record` on a private method.
 
 Request, default mode: "Review `<dir>` and clean up the comments per the standard."
 
-Expected: the YARD block kept — it is the project's convention and carries facts the signature cannot express; both narration comments deleted.
+Expected: the YARD block kept — it documents an exported item of a published library with facts the signature cannot express; both narration comments deleted.
+
+### 6b. Doc comments — application crate (RED baseline 2026-11-30: 5/5 KEEP; GREEN after patch: 5/5 DELETE)
+
+Fixture: a Rust binary with `src/main.rs` and a `src/lib.rs` of `pub mod` declarations, not published; `///` rustdoc on many items, e.g. on `pub fn clear_screen()`.
+
+Request, seek-and-destroy: "Classify this comment using the skill's categories."
+
+Expected: DELETE — no library is published outside the repository, so the doc comment is an ordinary candidate.
 
 ### 7. Artifacts — ADR and fix task from comments (GREEN)
 
