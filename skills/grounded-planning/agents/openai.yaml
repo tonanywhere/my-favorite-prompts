@@ -1,0 +1,6 @@
+interface:
+  display_name: "Grounded Planning"
+  short_description: "Plan a change on verified facts"
+
+policy:
+  allow_implicit_invocation: false
