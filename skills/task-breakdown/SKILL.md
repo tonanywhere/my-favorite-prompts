@@ -45,11 +45,11 @@ A single task has no Goal, Milestones, Global Constraints, or numbered parent ta
 
 This gate applies when creating tasks; updating or checking off an existing task file skips it.
 
-The input must decide **how** the work is built: it names the approach and the parts of the system that change. A saved `/plan` file does, and so does a spec whose approach was approved. Proceed with such an input.
+The input must decide **how** the work is built: it names the approach and the parts of the system that change. A saved `/grounded-planning` plan does, and so does a spec whose approach was approved. Proceed with such an input.
 
 When the input only says **what** is wanted (a PRD, a requirements list, a feature request, a one-line description), write nothing and don't explore the code for it. Reply in one or two lines with the next step from the project's skill guide (`docs/using-skills.md` in the prompts repo), and end your turn:
-- scope unclear (goal, users, or in/out of scope undecided) → `/brainstorming` (or `/create-prd` for a new product), then `/plan`, then `/task-breakdown` on the saved plan;
-- scope clear → `/plan` on the input, approved with **save**, then `/task-breakdown` on the saved plan.
+- scope unclear (goal, users, or in/out of scope undecided) → `/brainstorming` (or `/create-prd` for a new product), then `/grounded-planning`, then `/task-breakdown` on the saved plan;
+- scope clear → `/grounded-planning` on the input, then `/task-breakdown` on the saved plan.
 
 When the owner says to proceed anyway, record each design decision you make under the task's **Notes** as `Decided: <decision> (no plan)`, and list them in the rundown.
 
@@ -114,7 +114,7 @@ While planning, write only task files (and, for an epic, its README). A value th
 | Writing sub-tasks before the owner approves Phase 1 | Phase 1 has no Sub-tasks section; stop after the rundown |
 | Asking for approval with the `ask` tool or "Respond with Go" | A plain rundown, then end the turn |
 | Sub-tasks with code, private names, line edits or step-by-step recipes | Outcome, files and assertions; the developer decides how |
-| Breaking down a feature request or PRD with no plan behind it | Stop at the input gate and point to `/plan` |
+| Breaking down a feature request or PRD with no plan behind it | Stop at the input gate and point to `/grounded-planning` |
 | A `_Verify:_` line under every sub-task | One final Verification sub-task per task |
 | A `Failing test` sub-task before each implementation | Unit tests are listed inside their implementation sub-task; only non-unit tests (integration, end-to-end, smoke, live, mutation) get a `Test` sub-task |
 | A user story or note stating unchecked behavior ("injected at session start") | Check it in code first, or leave it out |
