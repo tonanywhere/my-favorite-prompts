@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Memory Curation Pass"
+  short_description: "Triage pending ai-memory proposals and merge duplicate pages"
+  default_prompt: "Use $ai-memory-curation-pass to review the pending proposals in this project and show me one table to decide on."

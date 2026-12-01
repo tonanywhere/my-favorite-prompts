@@ -1,0 +1,52 @@
+---
+name: ai-memory-curation-pass
+description: Review pending ai-memory auto-improve proposals and deduplicate approved wiki pages across projects, in rounds the user approves. Use for memory cleanup passes, not for saving one note or consolidating one session.
+license: MIT
+metadata:
+  author: Airton Ponce @tonanywhere
+---
+
+# ai-memory curation pass
+
+Bulk review of pending proposals and approved pages, with the user deciding each round. For one note use `ai-memory-durable-pages`; for lint, forget sweeps or session consolidation use `ai-memory-learning-maintenance`.
+
+## Round
+
+1. Fix the rubric first: the questions, the labels, and the rule for what you will read yourself. Only then load the items.
+2. Judge in bulk at about 20 or more candidate pairs or proposals (`judge_batch`, signature in `xd://eval/judge`); read fewer directly. In a project of about 30 pages or fewer, read every page: the pair score is a shortlist, not a filter. Read what the rubric flags, plus what it cannot see (below).
+3. Present one unit per round (one project's pending list, or one duplicate cluster): a short table (item, what it is, verdict), your recommended default, one yes/no. If nothing needs changing, say so and ask nothing. Batch units only when the user asks.
+4. Apply only what was approved, then recount and verify.
+
+Every call passes `workspace` and `project` explicitly.
+
+## Scripts
+
+Run `python3 scripts/<name>.py --help` from this skill's directory. All take `--project P` and `--workspace W` (default `default`). Only `apply_decisions.py --apply` changes memory.
+
+- `find_duplicate_pairs.py --project P [--states FILE]`: candidate duplicate pairs; `--states` writes the pair states for `judge_batch`.
+- `check_links.py --project P inbound PATH...` or `dangling`: pages that mention PATH, as a wikilink or as path text; references that resolve to no page.
+- `apply_decisions.py --project P --approve FILE --reject FILE`: one target path or id per line. Refuses unless every pending proposal is in exactly one list; dry run until `--apply`.
+- `verify_index.py --project P --path X --gone Y`: X is live with a vector newer than its write; Y is deleted.
+
+## Pending proposals
+
+`ai-memory pending-writes list|show|diff --workspace W --project P`; list with `--status pending --json`. A list returns at most 200 rows even with a status filter, so a large `approved` count reads as 200; a pending count under 200 is exact.
+
+Reject duplicates of an approved page or of another pending proposal, restated skill or tool documentation, dated or version-pinned state, and session narrative. The judge sees only what you give it, so include the other pending titles to catch pending-vs-pending copies. Approving writes a page and rejecting discards the proposal: ask before either.
+
+## Duplicate and stale pages
+
+Candidates come per project, since one path can exist in two projects. Judge each pair as duplicate, subset, overlap, complementary, contradictory or unrelated, plus the better keeper. Skip `sessions/`, `_pending/`, `_lint/`, `profile/` and monthly logs.
+
+For each cluster read every page in full. Keep both when the pages answer different questions (symptom and cause, concept and gotcha). Otherwise fold the loser's unique facts into the keeper as an "Additional details (folded <date> from <path>)" section, repoint inbound links, then delete the loser; `memory_restore_page` brings it back. When two pages contradict, say which you believe and why, and ask before patching either; never fold both. Never delete `sessions/` pages.
+
+A page is stale when it states something that stopped being true: `as of <date>`, version pins, "not yet" or "unresolved", dated state. Check the claim against the repo, unit files or upstream before patching or deleting. A `_slots/` page is mutable state, not truth.
+
+Run `check_links.py inbound` before every delete, `_slots/` pages included, and `dangling` after the pass; a delete that skips the first leaves broken links.
+
+## Writes that surprise
+
+- `memory_patch_page` needs `expected_page_id` from `memory_read_page`. It appends or edits level 2-6 sections and cannot change the H1 or text outside a section.
+- `memory_write_page` replaces the whole page and clears omitted metadata: pass `kind`, `tier`, `tags`, `pinned`, `entities` and `abstract` again. The server-stamped `generated:` field is lost.
+- The sanitizer redacts credential-looking paths such as `~/.ssh/config` to `[REDACTED:credential_path]`, again on every rewrite. Reword; do not restore the literal path.
+- Write through MCP or `ai-memory call`, not by editing wiki files, so the index and the embedding update together.
