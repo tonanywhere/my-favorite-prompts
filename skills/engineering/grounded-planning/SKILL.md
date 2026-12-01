@@ -15,7 +15,11 @@ this chat.
 
 ## Process
 
-1. Read the project's rules and glossary. Use the glossary's terms.
+1. Read the project's rules and glossary. Use the glossary's terms. Decisions
+   the owner already approved (in the chat, the design doc, or the input),
+   including names and signatures they were shown, are fixed: copy them as
+   written. To change one, keep the approved version in the plan and list the
+   change in the rundown as an owner decision with your recommendation.
 2. Map the code the change touches. Dispatch read-only scouts for unknown
    areas; keep the decisions yourself.
 3. List every assumption the plan rests on: API names, signatures and
@@ -26,7 +30,9 @@ this chat.
    small parallel subagents for independent checks. A refuted assumption
    changes a decision now, not during implementation. When a check cannot
    run, mark the plan `Status: draft` and list the check as blocking in the
-   rundown; the implementer never runs it.
+   rundown; the implementer never runs it. When a decision changes after its
+   check ran, update the probe to the new decision and run it again; cited
+   evidence never shows a shape the plan rejected.
 5. Write the plan in the shape below and save it where the project keeps
    agent plans (for example `.agents/plans/<name>.md`). When the work holds
    several independently mergeable tasks, keep one plan and name the tasks in
