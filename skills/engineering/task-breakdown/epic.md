@@ -54,7 +54,7 @@ Check a task here when every sub-task in its file is checked.
 | [ ] | [Name](slug.md) | `feature/[epic]-[slug]` | [the user story's outcome once merged] | — |
 | [ ] | [Other name](other-slug.md) | none (no code) | [...] | Name |
 
-[One paragraph on order and merging.]
+[One paragraph on order and merging: which tasks can be implemented in parallel, which files each task owns when two would touch the same file, and, when the project versions releases, which single task carries the version bump.]
 
 ## Review Focus
 
