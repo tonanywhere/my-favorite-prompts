@@ -50,7 +50,13 @@ Run `check_links.py inbound` before every delete, `_slots/` pages included, and 
 
 ## Dangling-link cleanup (closing step)
 
-After all project rounds, run `check_links.py dangling` per touched project and clear the hits: triage each reference by searching the project's pages for a renamed or wrong-directory replacement (compare titles and topics) and repoint it, or remove the reference when no page ever covered the target. Rewrite through `memory_write_page`, re-passing all metadata. Confirm remaining scan hits are false positives before reporting them — literal code syntax in double backticks and deliberate cross-project path references (naming the target project) are not dangling.
+After all project rounds, run `check_links.py dangling` per touched project and clear the hits. For each hit, read the citing sentence first and classify it before touching anything:
+
+- **Renames or wrong-directory target exists** (a live page states the same fact under a different path): repoint the reference to that page through `memory_write_page`, re-passing all metadata.
+- **No page ever covered the target** and the sentence adds nothing without the link: remove the reference.
+- **Not a reference at all** — literal code or config syntax (`[[keys.command]]` transcribed from backticked shell), or a deliberate cross-project pointer that names the target project: leave the text as-is and record it as a confirmed false positive in your report. Never create a page to make one resolve.
+
+Worked examples of all three classes live in `references/dangling-examples.md`. After the pass, re-run `dangling`; any remaining hit must be explained as a confirmed false positive, not silently left.
 
 ## Writes that surprise
 
