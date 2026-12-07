@@ -1,100 +1,48 @@
 ---
 name: process-cleanup
-description: Use when auditing local Linux processes for memory or CPU cleanup candidates, especially to preserve i2p, Tor, Bitcoin, Syncthing, VM processes, active SSH/autossh bridges, and system services while suggesting graceful stop commands for non-essential apps or helpers.
-disable-model-invocation: true
-license: MIT
-metadata:
-  author: Airton Ponce @tonanywhere
+description: Use when auditing local Linux processes for memory or CPU cleanup, to find processes to close and long-lived bloated or stale ones to restart, while preserving i2p, Tor, Bitcoin, Syncthing, VMs, SSH/autossh bridges and system services.
 ---
 
-# Process Cleanup
-
-Audit the current process table and suggest safe, graceful cleanup commands. Treat the task as read-only unless the user explicitly asks you to close processes.
-
-## Keep Running By Default
-
-Do not suggest closing these unless the user explicitly overrides them:
-
-- `i2p`, `i2pd`, `i2pd-daemon`
-- `tor`
-- `bitcoin`, `bitcoin-qt`, `bitcoind`
-- `syncthing`
-- system-required services
-- active VM processes such as `qemu-system-x86_64`
-- GUI apps the user says they are using, commonly `brave`, `sublime_text`, and `bitcoin-qt`
-- bridge/tunnel processes used for the AI server or VM, including `autossh`, `ssh -N ai-bridge`, `ssh -N hermes-sandbox-bridge`, `ssh -N hermes-vm-bridge`, and local forwards to the AI server
+Read-only audit. Run nothing that stops or restarts a process unless the user asks. Keep list, candidates, restart table and stop-command semantics live in [`reference.md`](reference.md); read it before classifying.
 
 ## Workflow
 
-1. Inspect memory and swap:
+1. `free -h`
+2. Top consumers by memory and CPU:
 
 ```bash
-free -h
+ps -eo pid,ppid,user,stat,etime,%cpu,%mem,rss,comm,args --sort=-%mem | head -25
+ps -eo pid,ppid,user,stat,etime,%cpu,%mem,rss,comm,args --sort=-%cpu | head -15
 ```
 
-2. Read processes sorted by memory and CPU:
+3. Profile the top 10 by RSS: why it is big and how old it is.
 
 ```bash
-ps -eo pid,ppid,user,stat,%cpu,%mem,rss,comm,args --sort=-%mem
-ps -eo pid,ppid,user,stat,%cpu,%mem,rss,comm,args --sort=-%cpu
+for p in $(ps -eo pid --sort=-rss | sed -n '2,11p'); do
+  echo "== $p $(ps -o comm= -p $p) etime=$(ps -o etime= -p $p)"
+  awk '/RssAnon|RssFile|VmSwap/{printf "%s %s kB  ", $1, $2} END{print ""}' /proc/$p/status
+  readlink /proc/$p/exe
+  awk '{print $0}' /proc/$p/cgroup
+done
 ```
 
-3. If Docker is available, list running containers:
+4. If Docker is available: `docker ps --format 'table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Command}}'`. Skip if unavailable or permission-blocked.
+5. Classify every top consumer into exactly one bucket:
+   - **Keep**: on the keep list.
+   - **Restart**: needed, but bloated or stale (signals in `reference.md`).
+   - **Close**: a candidate the user may not need.
+   - **Leave alone**: system services.
+6. Give graceful commands per bucket, lowest risk first.
 
-```bash
-docker ps --format 'table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Command}}'
-```
+## Report
 
-If Docker is unavailable or permission-blocked, continue without Docker details.
-
-4. Classify processes into:
-
-- Keep running
-- Good candidates to close
-- Optional/conditional cleanup
-- Leave alone/system services
-
-5. Provide graceful close commands grouped by risk and purpose.
-
-## Stop Command Preferences
-
-Prefer service/container/application-native shutdowns over killing PIDs:
-
-- Docker containers: `docker stop <container>`
-- Managed services: `sudo systemctl stop <service>` or app-specific commands such as `sudo tailscale down`
-- Ordinary user apps: `kill -TERM <pid>` or targeted `pkill -TERM ...`
-- Forceful fallback only: `kill -9 <pid>`, clearly labeled as last resort
-
-## Common Candidates
-
-Usually safe depending on whether the user uses them:
-
-- `tailscaled`: suggest `sudo tailscale down` then `sudo systemctl stop tailscaled`
-- OpenShell containers or `openshell-gateway`: suggest `docker stop <container>` first, then `kill -TERM <gateway-pid>` only if the gateway remains
-- `virt-manager`: GUI manager only; suggest `kill -TERM <pid>` if the VM itself should keep running
-- `diodon`: clipboard history; suggest `pkill -TERM diodon`
-- `tracker-miner-fs-3`: GNOME file indexing; suggest `pkill -TERM -f tracker-miner-fs-3`
-- `evolution-calendar-factory`, `evolution-source-registry`, `evolution-addressbook-factory`, `evolution-alarm-notify`: GNOME calendar/account helpers; suggest targeted `pkill -TERM -f ...` commands if unused
-- `goa-daemon`: GNOME Online Accounts; suggest `pkill -TERM goa-daemon` if unused
-- `nautilus`: file manager service; suggest `kill -TERM <pid>` if no file browser is needed
-- `mousepad` or other small editors: suggest `kill -TERM <pid>` if the user is done with them
-
-Be cautious with:
-
-- `gjs`: inspect command line. Desktop icons (`ding@rastersoft.com`) can be optional; GNOME notifications/screensaver helpers should usually be left alone.
-- `plugin_host-*`: Sublime Text plugin hosts. Do not recommend killing them alone unless a plugin is stuck; suggest closing Sublime if the user wants that memory back.
-- `dockerd` and `containerd`: only recommend stopping them if no required containers are running and the user does not need Docker.
-- SSH/autossh bridges: keep if used for AI server or VM access.
-
-## Response Shape
-
-Return a concise report with:
-
-- Current memory and swap state
-- Top memory/CPU contributors
+- Memory and swap state
+- Top memory and CPU contributors
+- Per candidate, one line on why it is big: cache, leak suspect (age plus anonymous RSS), or stale binary
 - Safe first batch to close
+- Restart batch, with the owning unit and its exact command
 - Optional cleanup
-- Processes intentionally kept
-- Commands to close each candidate gracefully
+- Kept processes
+- One line on how the stop commands used differ (`kill -TERM`, `pkill -f`, service stop or restart, `kill -9`)
 
-Briefly explain why `kill -TERM`, `pkill -f`, service stop commands, and `kill -9` differ when recommending commands.
+A leak verdict needs two RSS samples. With one sample, say "leak suspect" and give the sampling loop from `reference.md`.
