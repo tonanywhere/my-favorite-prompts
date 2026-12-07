@@ -25,6 +25,7 @@ Run `python3 scripts/<name>.py --help` from this skill's directory. All take `--
 
 - `find_duplicate_pairs.py --project P [--states FILE]`: candidate duplicate pairs; `--states` writes the pair states for `judge_batch`.
 - `check_links.py --project P inbound PATH...` or `dangling`: pages that mention PATH, as a wikilink or as path text; references that resolve to no page.
+- `find_duplicate_proposals.py --project P [--states FILE] [--expect N]`: body-level dedupe — embeds pending proposal bodies and curated pages with the configured embedding provider, flags pairs at cosine >= 0.80 (pending-vs-curated and pending-vs-pending; same-path update proposals are skipped), and writes judge_batch states. Run `--selftest` first after any provider or model change: it verifies the similarity plumbing with synthetic texts and prints the model's unrelated-text floor, which is what the threshold must sit above.
 - `apply_decisions.py --project P --approve FILE --reject FILE`: one target path or id per line. Refuses unless every pending proposal is in exactly one list; dry run until `--apply`. Re-run the dump before `--apply` if any time has passed: the pending set grows while you work.
 - `verify_index.py --project P --path X --gone Y`: X is live with a vector newer than its write; Y is deleted.
 
@@ -36,7 +37,7 @@ Re-count pending immediately before applying; the scheduler stages new proposals
 
 Reject duplicates of an approved page or of another pending proposal, restated skill or tool documentation, dated or version-pinned state, and session narrative. The judge sees only what you give it, so include the other pending titles to catch pending-vs-pending copies. Approving writes a page and rejecting discards the proposal: ask before either.
 
-Dedupe proposals at body level, not just titles: embed each proposal body and the curated pages with the configured embedding provider and scan cosine similarity (>= 0.75 flags a candidate); read every flagged proposal and its nearest curated page in full before judging. Title similarity alone misses same-fact-different-title duplicates. Treat judge verdicts as a shortlist: a local judge skewed to "approve" has been observed passing duplicates, dated state, and generic tool docs, so every reject needs your own reading, and an "approve" verdict is never evidence against a duplicate.
+Dedupe proposals at body level, not just titles: run `find_duplicate_proposals.py` (embeds proposal bodies and curated pages with the configured provider, flags cosine >= 0.80; verify the plumbing with `--selftest` after any model change). Read every flagged proposal and its nearest page in full before judging. Title similarity alone misses same-fact-different-title duplicates. Treat judge verdicts as a shortlist: a local judge skewed to "approve" has been observed passing duplicates, dated state, and generic tool docs, so every reject needs your own reading, and an "approve" verdict is never evidence against a duplicate.
 
 ## Duplicate and stale pages
 
