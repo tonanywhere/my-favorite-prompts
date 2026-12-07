@@ -48,6 +48,10 @@ A page is stale when it states something that stopped being true: `as of <date>`
 
 Run `check_links.py inbound` before every delete, `_slots/` pages included, and `dangling` after the pass; a delete that skips the first leaves broken links.
 
+## Dangling-link cleanup (closing step)
+
+After all project rounds, run `check_links.py dangling` per touched project and clear the hits: triage each reference by searching the project's pages for a renamed or wrong-directory replacement (compare titles and topics) and repoint it, or remove the reference when no page ever covered the target. Rewrite through `memory_write_page`, re-passing all metadata. Confirm remaining scan hits are false positives before reporting them — literal code syntax in double backticks and deliberate cross-project path references (naming the target project) are not dangling.
+
 ## Writes that surprise
 
 - `memory_patch_page` needs `expected_page_id` from `memory_read_page`. It appends or edits level 2-6 sections and cannot change the H1 or text outside a section.
