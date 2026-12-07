@@ -25,14 +25,18 @@ Run `python3 scripts/<name>.py --help` from this skill's directory. All take `--
 
 - `find_duplicate_pairs.py --project P [--states FILE]`: candidate duplicate pairs; `--states` writes the pair states for `judge_batch`.
 - `check_links.py --project P inbound PATH...` or `dangling`: pages that mention PATH, as a wikilink or as path text; references that resolve to no page.
-- `apply_decisions.py --project P --approve FILE --reject FILE`: one target path or id per line. Refuses unless every pending proposal is in exactly one list; dry run until `--apply`.
+- `apply_decisions.py --project P --approve FILE --reject FILE`: one target path or id per line. Refuses unless every pending proposal is in exactly one list; dry run until `--apply`. Re-run the dump before `--apply` if any time has passed: the pending set grows while you work.
 - `verify_index.py --project P --path X --gone Y`: X is live with a vector newer than its write; Y is deleted.
 
 ## Pending proposals
 
 `ai-memory pending-writes list|show|diff --workspace W --project P`; list with `--status pending --json`. A list returns at most 200 rows even with a status filter, so a large `approved` count reads as 200; a pending count under 200 is exact.
 
+Re-count pending immediately before applying; the scheduler stages new proposals mid-pass, so re-dump and re-judge any late arrivals in the same run. `pending-writes list --json` can omit recently staged rows — when its count disagrees with `auto_improve_proposals` (status='pending'), trust the DB.
+
 Reject duplicates of an approved page or of another pending proposal, restated skill or tool documentation, dated or version-pinned state, and session narrative. The judge sees only what you give it, so include the other pending titles to catch pending-vs-pending copies. Approving writes a page and rejecting discards the proposal: ask before either.
+
+Dedupe proposals at body level, not just titles: embed each proposal body and the curated pages with the configured embedding provider and scan cosine similarity (>= 0.75 flags a candidate); read every flagged proposal and its nearest curated page in full before judging. Title similarity alone misses same-fact-different-title duplicates. Treat judge verdicts as a shortlist: a local judge skewed to "approve" has been observed passing duplicates, dated state, and generic tool docs, so every reject needs your own reading, and an "approve" verdict is never evidence against a duplicate.
 
 ## Duplicate and stale pages
 
