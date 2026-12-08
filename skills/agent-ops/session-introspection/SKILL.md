@@ -38,41 +38,49 @@ guessing.
 
 ## Output
 
-Keep the report concise. Use this order:
+Render the report as Markdown, not inside a code block. Use this shape:
+
+````markdown
+<N> skills used · <M> recommendations
 
 ### Skills used
 
-List the verified skill names. Add one short evidence note for each skill.
+- **<skill-name>**: <one short evidence note>
 
 ### Ranked recommendations
 
-Use one compact finding card per recommendation:
+#### P1 · <Patch | New skill> · `<target file | proposed skill name>`
 
-```text
-P1 · High impact · High confidence
-Action: <Patch | New skill>
-Target: <skill or prompt file | proposed skill name>
+**Impact:** High · **Confidence:** High
 
-Issue: <observed problem>
-Evidence: <brief session evidence>
-Explanation: <high-level reason the guidance should change>
+- **Issue:** <observed problem>
+- **Evidence:** <brief session evidence>
+- **Why:** <high-level reason the guidance should change>
 
-Replace with:   (Patch)
-<exact replacement Markdown or prompt text>
+**Change** (Patch):
 
-Draft:          (New skill)
+```diff
+- <current line>
++ <replacement line>
+```
+
+**Draft** (New skill):
+
+```markdown
 <frontmatter name and "Use when..." description, then the core rule>
 ```
 
-Rank recommendations by expected impact first, then by confidence. Use lower
-priority labels when appropriate. Keep the explanation high level. Keep the
-replacement text exact and limited to the smallest focused change.
+---
+````
+
+Separate cards with `---`. Rank recommendations by expected impact first, then
+by confidence. Use lower priority labels when appropriate. Keep the
+explanation high level. In a Patch diff, include only the changed lines plus
+at most one unchanged line of context before and after.
 
 If no issue has sufficient session evidence, write:
 
-```text
-No evidence-based changes recommended.
-```
+**No evidence-based changes recommended.**
 
 Do not apply any recommendation automatically.
 
