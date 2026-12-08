@@ -5,12 +5,12 @@ For work with two or more tasks, each with its own user story. An epic is a READ
 ```
 <tasks dir>/[epic-name]/
 ├── README.md     why and what: decisions, global constraints, the task table. No implementation steps.
-└── [slug].md     one task, in task-template.md's format with the **Epic:** line
+└── [branch-slug].md  one task, in task-template.md's format with the **Epic:** line
 ```
 
 Task files follow [task-template.md](task-template.md) with its `**Epic:** [README](README.md)` line. They link to the README; they never copy from it. The reviewer of a task copies the README's Global Constraints.
 
-Epic tasks have no numbers. The README table's order is the work order, files are named by slug, and other tasks are referred to by name. Reordering or inserting a task changes only the table.
+Epic tasks have no numbers. The README table's order is the work order. Each task file is named after its branch's last path segment (branch `feat/cli-ports-launch` → `cli-ports-launch.md`), and other tasks are referred to by name. Reordering or inserting a task changes only the table.
 
 ## Phase 1
 

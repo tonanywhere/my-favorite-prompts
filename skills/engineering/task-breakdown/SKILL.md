@@ -35,7 +35,7 @@ Count the **tasks**: the pieces that each have a user story of their own ([inves
 | Tasks | Shape |
 |---|---|
 | 1 | **Single task**: one file, `<tasks dir>/tasks-[feature-name].md`, in [task-template.md](task-template.md) format without the Epic line |
-| 2 or more | **Epic**: `<tasks dir>/[epic-name]/README.md` plus one `[slug].md` per task, in the same template with the Epic line ([epic.md](epic.md)) |
+| 2 or more | **Epic**: `<tasks dir>/[epic-name]/README.md` plus one `[branch-slug].md` per task, named after the task's branch, in the same template with the Epic line ([epic.md](epic.md)) |
 
 `<tasks dir>` is where the project keeps agent-produced plans and tasks: the folder its rules name (for example `.agents/tasks/`) or the one where the input plan already lives. Use `tasks/` only when the project has no such convention.
 
@@ -69,7 +69,7 @@ After each phase, give a brief summary of what you wrote, as a plain message: a 
 - the shape (single task or epic) and the path of every file written;
 - each task's name and its user story in one line;
 - in Phase 2, the sub-task count per task and what the Verification sub-task proves;
-- any open question the owner must answer.
+- any open question the owner must answer: only significant ones (architecture, functionality, UX, performance, metrics, important risks). Decide names, paths, branch names and other technical details yourself and state them.
 
 Then end your turn. The rundown never uses the `ask` tool or a form, and never asks for a fixed reply such as "Go".
 
