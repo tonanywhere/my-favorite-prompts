@@ -5,6 +5,8 @@ description: Use when auditing local Linux processes for memory or CPU cleanup, 
 
 Read-only audit. Run nothing that stops or restarts a process unless the user asks. Keep list, candidates, restart table and stop-command semantics live in [`reference.md`](reference.md); read it before classifying.
 
+If the request is about disk space (`df -h /` near 100%, "low space", "disk full"), this skill does not apply: it covers memory and CPU only. Use `ssd-storage-cleanup` for that request.
+
 ## Workflow
 
 1. `free -h`
