@@ -58,7 +58,7 @@ When the owner says to proceed anyway, record each design decision you make unde
 1. **Receive input** and apply the [input gate](#input-gate). The plan's decisions stand; don't reopen them.
 2. **Assess the current state:** read the code the work touches, and the existing patterns, components and utilities it can reuse.
 3. **Phase 1: tasks without sub-tasks.** Read [invest.md](invest.md), write each task's user story, and run INVEST on every task. Choose the [output shape](#output-shape), then write the files with every section of [task-template.md](task-template.md) except **Sub-tasks** (plus the README, for an epic).
-4. **Rundown, then stop.** Send a [rundown](#rundown) as a plain chat message and end your turn. Write no sub-tasks until the owner approves in their next message. Answering the rundown's open questions is not approval: apply the answers, send a new rundown, and stop again. When the owner corrects something, apply it, send a new rundown, and stop again.
+4. **Rundown, then stop.** Send a [rundown](#rundown) as a plain chat message and end your turn. The rundown says that Phase 2 (sub-tasks) waits for the owner's approval, even when it has no open questions. Write no sub-tasks until the owner approves in their next message. Answering the rundown's open questions is not approval: apply the answers, send a new rundown, and stop again. When the owner corrects something, apply it, send a new rundown, and stop again.
 5. **Phase 2: sub-tasks.** After approval, read [sub-tasks.md](sub-tasks.md) and add the **Sub-tasks** section to each task file, ending each with its **Verification** sub-task.
 6. **Self-review**, then a [rundown](#rundown) of Phase 2 with the self-review line, and stop.
 
@@ -68,6 +68,7 @@ After each phase, give a brief summary of what you wrote, as a plain message: a 
 
 - the shape (single task or epic) and the path of every file written;
 - each task's name and its user story in one line;
+- in Phase 1, one line stating that sub-tasks are not written yet and will be added once the owner approves the task split;
 - in Phase 2, the sub-task count per task and what the Verification sub-task proves;
 - any open question the owner must answer: only significant ones (architecture, functionality, UX, performance, metrics, important risks). Decide names, paths, branch names and other technical details yourself and state them.
 
