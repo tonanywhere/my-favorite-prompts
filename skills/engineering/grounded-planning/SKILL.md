@@ -36,9 +36,16 @@ this chat.
 5. Write the plan in the shape below and save it where the project keeps
    agent plans (for example `.agents/plans/<name>.md`). When the work holds
    several independently mergeable tasks, keep one plan and name the tasks in
-   Phases; `task-breakdown` splits it into task files.
+   Phases. Do not write task files: the owner runs `/task-breakdown` on the
+   saved plan.
 6. Send the rundown: the path, the decisions in a few lines, and each
-   decision the owner must make, with your recommendation.
+   decision the owner must make, with your recommendation. Owner decisions
+   are the significant ones: architecture, functionality, UX, performance,
+   metrics, and important risks. Names, paths, branch and commit names,
+   formatting and other technical details are your calls: state them in the
+   plan, never ask. Then end your turn. The plan is not approval to build:
+   create no branch and edit no code until the owner explicitly says to
+   execute. Answers to rundown questions update the plan only.
 
 ## Plan shape
 
