@@ -77,7 +77,7 @@ For every new large path, identify its owner, active users, retention policy, an
 
 ## High-Probability Cache Candidates
 
-Measure first. Include only relevant confirmed candidates in the checklist.
+Measure first. Include only relevant confirmed candidates in the checklist. The script's counts and sizes are estimates from the moment it ran: re-measure each exact path immediately before proposing it. Docker "reclaimable" counts anything not tied to a running container; it is not a list of safe deletions.
 
 | Candidate | Inspect | Clear only after confirmation |
 | --- | --- | --- |
@@ -223,4 +223,4 @@ After removal, verify `current`, `auto-update-version`, `codex --version`, the r
 
 ## Completion
 
-Report reclaimed space from `df -h /`, list changes made, restate protected data that was untouched, and leave unresolved review items unchecked. For repository-wide helpers, report the helper's selected paths and verify the resulting paths independently; do not rely only on its reported byte total.
+Report reclaimed space per item from `du -sh` of the exact path before and after removal. Use `df -h /` only as a cross-check, because other processes change it. List changes made, restate protected data that was untouched, and leave unresolved review items unchecked. For repository-wide helpers, report the helper's selected paths and verify the resulting paths independently; do not rely only on its reported byte total.
