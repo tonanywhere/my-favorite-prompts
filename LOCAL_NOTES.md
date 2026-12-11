@@ -12,11 +12,13 @@
    not appear in the link name.
 3. Links `agents-skills/` into `~/.agents/skills`.
 
-It installs all Superpowers skills, LambdaTest's `rspec-skill`, Impeccable's
-agent skill, `inference-optimisation`, and these Matt Pocock
+It installs all Superpowers skills, LambdaTest's `rspec-skill`,
+`inference-optimisation`, and these Matt Pocock
 skills: `codebase-design`, `domain-modeling`, `prototype`, `research`, `wizard`,
 `handoff`, `teach`, `wait-what` and `writing-for-agents`. It clones Steipete's
-checkout for future use but does not install its skills yet.
+checkout for future use but does not install its skills yet. Impeccable is
+cloned but not linked globally; install it per project with
+`npx impeccable install --providers=<tool> --scope=project --yes`.
 
 `agents-skills/` is tracked in Git on purpose: it records which skills are
 linked at user level.

@@ -82,7 +82,6 @@ bash "$ROOT/flatten_superpowers.sh"
 
 # Link selected third-party skills into the generated directory.
 ln -sfn "../lambdatest-agent-skills/rspec-skill" "$AGENTS_SKILLS_DIR/rspec-skill"
-ln -sfn "$IMPECCABLE_DIR/.agents/skills/impeccable" "$AGENTS_SKILLS_DIR/impeccable"
 ln -sfn "../inference-optimisation-skill/skills/inference-optimisation" "$AGENTS_SKILLS_DIR/inference-optimisation"
 
 for name in "${MATTPOCOCK_ENGINEERING_SKILLS[@]}"; do
