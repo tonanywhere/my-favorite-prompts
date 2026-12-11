@@ -32,7 +32,10 @@ Both modes stay in your own workspace (`$HERDR_WORKSPACE_ID`). A tab or agent wi
 - Label: the tab MUST carry the label `reviewer` (`--label reviewer`).
 - Tabs: one review tab for the whole loop. Keep it open at the end.
 - Task doc: Provided by ask the user. Otherwise, infer it from the available info from the code, commit messages, branch name.
-- Round cap: `--max-rounds N`, default 5. At the cap, stop and report.
+- Round cap: `--max-rounds N`, default 3. At the cap, stop and report. Do not suggest raising the cap to chase an approval that only minor or nit findings block.
+- Blocking findings: only `critical` and `major` findings block. `minor` and `nit` findings are non-blocking: fix the ones you accept, push back on the rest, and never start another round for them alone.
+- Out of scope: generated artifacts (Lighthouse or coverage reports, screenshots, build output, lockfiles) and agent evidence (plans, verification records, review state) are never reviewed. Keep them in `.agents/`, not in `docs/` or the branch diff. If the branch commits them, move them to `.agents/` before round 1.
+- Documentation findings: a doc finding is actionable only when the doc contradicts the code, the task doc, or another canonical doc. Wording, precision, and phrasing preferences are nits.
 - Pushback: do not accept findings blindly. Judge each one on its merits, at any severity (P1, P2, P3, nit), and push back on every finding you believe is wrong, unnecessary, out of scope, or against the task doc, with a concrete technical reason (code, test, or doc evidence). Implement the findings you accept. If the reviewer REJECTs a pushback with a sound counter-argument, implement the finding; otherwise hold your position and report it.
 
 ## Preflight
@@ -130,7 +133,8 @@ Everything below is typed into the omp TUI. Do not use `herdr agent prompt`; it 
 
 7. Branch on the verdict:
    - `APPROVE`: handle the remaining findings as in "Post-approval", then report.
-   - `REQUEST_CHANGES`: triage the numbered findings one by one per "Pushback", implement the ones you accept in the worktree yourself, and message the reviewer pane with the pushbacks as a plain message; wait for its ACCEPT or REJECT before the next round and record the outcome in the report. Do not let the reviewer edit files. Run the repo's verification before the next round (`sh scripts/verify.sh` when the repo has it, per its AGENTS.md). Recompute `$FP`, then start the next round. If `rounds` has reached the cap, stop and report the open findings.
+   - `REQUEST_CHANGES` with no `critical` or `major` finding: treat it as an approval per "Post-approval" (minor and nit findings do not block). Record `last_verdict` as `APPROVE_NONBLOCKING`.
+   - `REQUEST_CHANGES` with a blocking finding: triage the numbered findings one by one per "Pushback", implement the ones you accept in the worktree yourself, and message the reviewer pane with the pushbacks as a plain message; wait for its ACCEPT or REJECT before the next round and record the outcome in the report. Do not let the reviewer edit files. Run the repo's verification before the next round (`sh scripts/verify.sh` when the repo has it, per its AGENTS.md). Recompute `$FP`, then start the next round. If `rounds` has reached the cap, stop and report the open findings.
 
 ## Post-approval
 
@@ -146,8 +150,10 @@ After `APPROVE`, do not start another `/review` round for the same tree unless t
 Type this as one line into the omp input box (step 1 of the round). It is the text the reviewer sees; it is not sent as a separate prompt.
 
 ```text
-/review Review the changes above. Read <task doc> first. Do not edit files. Report every actionable defect as a numbered finding with file:line, severity, what is wrong, and the fix to make. Then end with one line: `Verdict: APPROVE` or `Verdict: REQUEST_CHANGES`.
+/review Review the changes above. Read <task doc> first. Do not edit files. Skip generated reports and anything under .agents/. Report each actionable defect as a numbered finding with file:line, severity (critical, major, minor, nit), what is wrong, and the fix. A doc finding counts only when the doc contradicts the code or a canonical doc. Verdict is REQUEST_CHANGES only if a critical or major finding exists. End with one line: `Verdict: APPROVE` or `Verdict: REQUEST_CHANGES`.
 ```
+
+From round 2 on, append to the same line: `This is round N. Check that the previous round's findings are fixed and review only the diff since the last round. Do not raise new minor or nit findings on unchanged lines.`
 
 ## Failure handling
 

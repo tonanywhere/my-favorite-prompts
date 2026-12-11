@@ -29,7 +29,7 @@ State file: `$ROOT/.agents/omp-review-loop-<label>.json`, same schema, `reviewer
 4. Message the peer with `herdr agent prompt "$PANE" "<message>" --wait`: say what was fixed, what you disagree with and why, and ask for its verdict. On the first message, ask it to end with one line `Verdict: APPROVE` or `Verdict: REQUEST_CHANGES`.
 5. Read the reply. Extract the last `Verdict:` line of the peer's final block, case-insensitively, never from the echo of your own message (it contains both literal verdicts). If there is none, ask the peer for a complete list of its actionable findings, split into required and optional, plus the `Verdict:` line.
 6. Update the state file (`rounds`, `last_fingerprint`, `last_verdict`).
-7. `APPROVE`: apply any remaining findings you agreed with and report. `REQUEST_CHANGES`: go to step 1 with its new findings, until the round cap.
+7. `APPROVE`: apply any remaining findings you agreed with and report. `REQUEST_CHANGES` with no `critical` or `major` finding: treat it as an approval (see "Blocking findings" in `SKILL.md`). Otherwise go to step 1 with its new findings, until the round cap.
 
 A peer that is blocked, working on something else, or shows a quota message: report what the pane shows and stop. Do not send keys to get past it.
 
