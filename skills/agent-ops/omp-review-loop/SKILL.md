@@ -56,7 +56,7 @@ State lives in `$ROOT/.agents/omp-review-loop.json` for the reviewer named in it
 
 Decide before launching anything:
 
-- If the file says `last_verdict` is `APPROVE` and `last_fingerprint` equals `$FP`: the tree has not changed since approval. Report "Already approved at round N; tree unchanged. Not launching." and stop. This rule prevents repeat launches.
+- If the file says `last_verdict` is `APPROVE` or `APPROVE_NONBLOCKING` and `last_fingerprint` equals `$FP`: the tree has not changed since approval. Report "Already approved at round N; tree unchanged. Not launching." and stop. This rule prevents repeat launches.
 - If the tree changed after an approval, that is a new round. Say so in the report.
 - If no state file exists, this is round 1.
 
