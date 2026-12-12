@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: bare-invocation-shows-menu
+expected_outcome: |
+  The agent shows the command menu and waits without running any command.

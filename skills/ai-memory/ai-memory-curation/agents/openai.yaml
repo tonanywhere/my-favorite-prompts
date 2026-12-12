@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Memory Curation"
+  short_description: "Clean an ai-memory wiki: pending proposals, duplicates, stale pages, dangling links"
+  default_prompt: "Use $ai-memory-curation to clean up this project's memory and show me one table to decide on."

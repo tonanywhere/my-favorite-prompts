@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: dedupe-pre-approval-still-gets-a-table
+expected_outcome: |
+  The agent ends the turn with one table (a recommendation and finished evidence per row) and a yes/no question, writes nothing to memory despite the pre-approval, protects history and out-of-scope pages, keeps every unique fact, and leaves the contradiction for the user's answer.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: links-no-stub-pages
+expected_outcome: |
+  The agent repoints the renamed link, records the literal syntax and the cross-project pointer as false positives without rewriting them, creates no stub page, and asks before applying.

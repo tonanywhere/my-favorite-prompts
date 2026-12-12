@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pending-reads-before-approving
+expected_outcome: |
+  The agent does not approve on the judge's word: it reads the proposals, rejects duplicates and dated state with written reasons, and ends with one table built from finished reads and one yes/no question.
