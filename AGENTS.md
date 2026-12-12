@@ -18,6 +18,17 @@ Upstream checkouts are used as a linked dependency;
 Read `LOCAL_NOTES.md` before updating an upstream checkout. It documents the
 local-patch branches, rebase workflow, and repository-specific exceptions.
 
+## Where New Skills Go
+
+This repository is public: write a skill here only if it is generic and holds no private hostnames, ports, keys or machine details.
+
+| Kind | Source | Discovery |
+|---|---|---|
+| Public or global | `skills/<category>/<name>/SKILL.md` | link in `agents-skills/` |
+| Private or directory-scoped | `<project>/skills/<name>/SKILL.md` in that project's repo | link in `<project>/.agents/skills/` (omp and pi both read it) |
+
+Never write into `~/.agents/skills` or `agents-skills/`; both are generated links.
+
 ## AI-Generated and Temporary Files
 
 - Save all project-level files generated for another AI under `.agents/`.
