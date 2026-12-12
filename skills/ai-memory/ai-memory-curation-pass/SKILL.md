@@ -13,7 +13,7 @@ Bulk review of pending proposals and approved pages, with the user deciding each
 ## Round
 
 1. Fix the rubric first: the questions, the labels, and the rule for what you will read yourself. Only then load the items.
-2. Judge in bulk at about 20 or more candidate pairs or proposals (`judge_batch`, signature in `xd://eval/judge`); read fewer directly. In a project of about 30 pages or fewer, read every page: the pair score is a shortlist, not a filter. Read what the rubric flags, plus what it cannot see (below).
+2. The judge sweep is the first investigation of what gets added and what does not: judge in bulk at about 20 or more candidate pairs or proposals (`judge_batch`, signature in `xd://eval/judge`); read fewer directly. Manual reading is bounded to what the judge cannot decide — flagged exceptions, conflicts, and merge/patch candidates; never bulk-read the approve side. In a project of about 30 pages or fewer, read every page: the pair score is a shortlist, not a filter. Read what the rubric flags, plus what it cannot see (below). When a jevify notice is present in the turn, its workflow governs the bulk-classification phase and supersedes this step's read-directly thresholds.
 3. Present one unit per round (one project's pending list, or one duplicate cluster): a short table (item, what it is, verdict), your recommended default, one yes/no. If nothing needs changing, say so and ask nothing. Batch units only when the user asks.
 4. Apply only what was approved, then recount and verify.
 
@@ -31,11 +31,15 @@ Run `python3 scripts/<name>.py --help` from this skill's directory. All take `--
 
 ## Pending proposals
 
+The scheduler stages proposals per project: the project you were invoked in can hold 0 pending while sibling projects hold the queue. Before declaring an empty round, find where pending actually lives (group `auto_improve_proposals` by project for status='pending' in the DB; `pending-writes list` is per-project). Work on one project at a time: each group is its own round — judge, present, get the user's yes/no, apply — before the next group starts. One `judge_batch` call may span several groups' states (the judge sweep is the cheap part); merging rounds, decisions, or applies across projects happens only when the user asks.
+
 `ai-memory pending-writes list|show|diff --workspace W --project P`; list with `--status pending --json`. A list returns at most 200 rows even with a status filter, so a large `approved` count reads as 200; a pending count under 200 is exact.
 
 Re-count pending immediately before applying; the scheduler stages new proposals mid-pass, so re-dump and re-judge any late arrivals in the same run. `pending-writes list --json` can omit recently staged rows — when its count disagrees with `auto_improve_proposals` (status='pending'), trust the DB.
 
 Reject duplicates of an approved page or of another pending proposal, restated skill or tool documentation, dated or version-pinned state, and session narrative. The judge sees only what you give it, so include the other pending titles to catch pending-vs-pending copies. Approving writes a page and rejecting discards the proposal: ask before either.
+
+Build proposal judge states carefully: key by full proposal id (UUIDv7 prefixes collide within the same millisecond), group by project name from the DB (not workspace), cap body and each sibling title, and keep concurrency low (~4) for a local judge — high fan-out with large states times out.
 
 Dedupe proposals at body level, not just titles: run `find_duplicate_proposals.py` (embeds proposal bodies and curated pages with the configured provider, flags cosine >= 0.80; verify the plumbing with `--selftest` after any model change). Read every flagged proposal and its nearest page in full before judging — below about 10 flagged pairs read all of them; above that, read the top decile plus any pair whose topic looks adjacent regardless of score, and say in the round table which pairs you did not read. Title similarity alone misses same-fact-different-title duplicates. Treat judge verdicts as a shortlist: a local judge skewed to "approve" has been observed passing duplicates, dated state, and generic tool docs, so every reject needs your own reading, and an "approve" verdict is never evidence against a duplicate.
 
