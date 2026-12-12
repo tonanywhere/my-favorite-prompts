@@ -10,7 +10,7 @@ When the user refers to a folder without a full path, resolve using these mappin
 - "agents" => `~/code/ton-anywhere/my-favorite-prompts/agents/`
 - "prompts" => `~/code/ton-anywhere/my-favorite-prompts/prompts/`
 - "dotfiles" => `~/code/ton-anywhere/dotfiles`
-- "skills" => `~/code/ton-anywhere/my-favorite-prompts/skills/`
+- "skills" => `~/code/ton-anywhere/my-favorite-prompts/skills/<category>/` (where new skills go: "Where New Skills Go" in `my-favorite-prompts/AGENTS.md`; never write to `~/.agents/skills`)
 
 ---
 
