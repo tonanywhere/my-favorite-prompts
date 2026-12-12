@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Approve and reject a project's pending proposals from two list files.
 
-Each file holds one proposal per line, as its target_path or its id (use the id
-when two proposals target the same path); blank lines and # comments are
-ignored. Together the lists must cover every pending proposal exactly once,
-otherwise nothing is touched. Dry run unless --apply. Rejecting discards the
-proposal, so apply only what the user approved. Exit status is 2 for a bad
-plan and 1 when a call failed.
+The approve file holds one proposal per line, as its target_path or its id (use
+the id when two proposals target the same path); blank lines and # comments are
+ignored. The reject file holds `entry<TAB>reason` per line: the reason is
+required because it feeds the scheduler's rejection fingerprints, and the plan
+is refused without it. Together the lists must cover every pending proposal
+exactly once, otherwise nothing is touched. Dry run unless --apply. Rejecting
+discards the proposal, so apply only what the user approved. Exit status is 2
+for a bad plan and 1 when a call failed.
 """
 import argparse
 import json
@@ -20,6 +22,21 @@ def read_list(path):
         return []
     with open(path, encoding="utf-8") as f:
         return [line.strip() for line in f if line.strip() and not line.lstrip().startswith("#")]
+
+
+def read_reject_list(path):
+    """[(entry, reason)] from `entry<TAB>reason` lines; a line without a tab gets an empty reason (refused later)."""
+    if not path:
+        return []
+    out = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            entry, sep, reason = line.partition("\t")
+            out.append((entry.strip(), reason.strip() if sep else ""))
+    return out
 
 
 def listing(project, workspace, status):
@@ -59,8 +76,10 @@ def main():
 
     pending = listing(args.project, args.workspace, "pending")
     approve, bad1 = resolve(read_list(args.approve), pending)
-    reject, bad2 = resolve(read_list(args.reject), pending)
+    reject_entries = read_reject_list(args.reject)
+    reject, bad2 = resolve([e for e, _ in reject_entries], pending)
     problems = bad1 + bad2
+    problems += [f"reject line missing <TAB>reason: {e}" for e, r in reject_entries if not r]
     problems += [f"{i}: in both lists" for i in sorted(set(approve) & set(reject))]
     problems += [f"{p['target_path']} ({p['id']}): pending but in neither list"
                  for p in pending if p["id"] not in set(approve) | set(reject)]
@@ -69,19 +88,25 @@ def main():
         print("\n".join(f"  {p}" for p in problems))
         sys.exit(2)
 
+    reason_by_id = {rid: r for (e, r), rid in zip(reject_entries, reject)}
+
     paths = {p["id"]: p["target_path"] for p in pending}
     print(f"{len(approve)} approve, {len(reject)} reject")
     if not args.apply:
         for action, ids in (("approve", approve), ("reject", reject)):
             for i in ids:
-                print(f"  {action:7s} {paths[i]}")
+                extra = f"  — {reason_by_id[i][:70]}" if action == "reject" else ""
+                print(f"  {action:7s} {paths[i]}{extra}")
         print("dry run: add --apply to make these calls")
         return
 
     failed = 0
     for action, ids in (("approve", approve), ("reject", reject)):
         for i in ids:
-            r = run_cli("pending-writes", action, i, "--workspace", args.workspace, "--project", args.project)
+            cmd = ["pending-writes", action, i, "--workspace", args.workspace, "--project", args.project]
+            if action == "reject":
+                cmd += ["--reason", reason_by_id[i]]
+            r = run_cli(*cmd)
             if r.returncode or "✓" not in r.stdout + r.stderr:
                 failed += 1
                 print(f"FAILED {action} {paths[i]}: {(r.stderr or r.stdout).strip()[-200:]}")
