@@ -8,6 +8,7 @@ IMPECCABLE_DIR="$ROOT/impeccable"
 STEIPETE_AGENT_SCRIPTS_DIR="$ROOT/steipete-agent-scripts"
 MATTPOCOCK_SKILLS_DIR="$ROOT/mattpocock-skills"
 INFERENCE_OPTIMISATION_SKILL_DIR="$ROOT/inference-optimisation-skill"
+ANTHROPIC_SKILLS_DIR="$ROOT/anthropic-skills"
 SKILLS_DIR="$ROOT/skills"
 AGENTS_SKILLS_DIR="$ROOT/agents-skills"
 AGENTS_SKILLS="$HOME/.agents/skills"
@@ -72,6 +73,12 @@ else
   git clone https://github.com/sybil-solutions/inference-optimisation-skill.git "$INFERENCE_OPTIMISATION_SKILL_DIR"
 fi
 
+if [[ -d "$ANTHROPIC_SKILLS_DIR/.git" ]]; then
+  git -C "$ANTHROPIC_SKILLS_DIR" pull --ff-only origin main
+else
+  git clone https://github.com/anthropics/skills.git "$ANTHROPIC_SKILLS_DIR"
+fi
+
 # Recreate the generated runtime skill directory from its sources. This is an
 # infrastructure link directory; project AI artifacts belong under .agents/.
 mkdir -p "$AGENTS_SKILLS_DIR"
@@ -83,6 +90,7 @@ bash "$ROOT/flatten_superpowers.sh"
 # Link selected third-party skills into the generated directory.
 ln -sfn "../lambdatest-agent-skills/rspec-skill" "$AGENTS_SKILLS_DIR/rspec-skill"
 ln -sfn "../inference-optimisation-skill/skills/inference-optimisation" "$AGENTS_SKILLS_DIR/inference-optimisation"
+ln -sfn "../anthropic-skills/skills/skill-creator" "$AGENTS_SKILLS_DIR/skill-creator"
 
 for name in "${MATTPOCOCK_ENGINEERING_SKILLS[@]}"; do
   ln -sfn "$MATTPOCOCK_SKILLS_DIR/skills/engineering/$name" "$AGENTS_SKILLS_DIR/$name"

@@ -12,8 +12,8 @@
    not appear in the link name.
 3. Links `agents-skills/` into `~/.agents/skills`.
 
-It installs all Superpowers skills, LambdaTest's `rspec-skill`,
-`inference-optimisation`, and these Matt Pocock
+It installs all Superpowers skills, LambdaTest's `rspec-skill`, Anthropic's
+`skill-creator`, `inference-optimisation`, and these Matt Pocock
 skills: `codebase-design`, `domain-modeling`, `prototype`, `research`, `wizard`,
 `handoff`, `teach`, `wait-what` and `writing-for-agents`. It clones Steipete's
 checkout for future use but does not install its skills yet. Impeccable is
@@ -31,13 +31,15 @@ linked at user level.
 | `mattpocock-skills/` | [mattpocock/skills](https://github.com/mattpocock/skills) | local patches, below |
 | `inference-optimisation-skill/` | [sybil-solutions/inference-optimisation-skill](https://github.com/sybil-solutions/inference-optimisation-skill) | unpatched, below |
 | `lambdatest-agent-skills/` | [LambdaTest/agent-skills](https://github.com/LambdaTest/agent-skills) | unpatched |
+| `anthropic-skills/` | [anthropics/skills](https://github.com/anthropics/skills) | unpatched |
 | `impeccable/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | unpatched |
 | `steipete-agent-scripts/` | [steipete/agent-scripts](https://github.com/steipete/agent-scripts) | unpatched |
 
-Update the unpatched LambdaTest, Impeccable and Steipete checkouts with:
+Update the unpatched LambdaTest, Anthropic, Impeccable and Steipete checkouts with:
 
 ```bash
 git -C lambdatest-agent-skills pull --ff-only origin main
+git -C anthropic-skills pull --ff-only origin main
 git -C impeccable pull --ff-only origin main
 git -C steipete-agent-scripts pull --ff-only origin main
 ```

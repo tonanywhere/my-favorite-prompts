@@ -13,6 +13,7 @@ Upstream checkouts are used as a linked dependency;
 - `lambdatest-agent-skills/`
 - `impeccable/`
 - `steipete-agent-scripts/`
+- `anthropic-skills/`
 - `mattpocock-skills/`
 
 Read `LOCAL_NOTES.md` before updating an upstream checkout. It documents the
@@ -50,6 +51,7 @@ Never write into `~/.agents/skills` or `agents-skills/`; both are generated link
 - `git -C lambdatest-agent-skills pull --ff-only origin main`: updates the upstream checkout without merge commits.
 - `git -C impeccable pull --ff-only origin main`: updates the upstream checkout without merge commits.
 - `git -C steipete-agent-scripts pull --ff-only origin main`: updates the upstream checkout without merge commits.
+- `git -C anthropic-skills pull --ff-only origin main`: updates the upstream checkout without merge commits.
 - `git -C mattpocock-skills fetch --prune origin`: refreshes upstream refs; rebase `local-custom` manually as documented in `LOCAL_NOTES.md`.
 
 ## Coding Style & Naming Conventions
