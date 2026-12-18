@@ -48,8 +48,10 @@ Only change a location after the user approves the exact source, destination, se
 ## Plan Before Action
 
 1. Record a baseline: `df -h /`, relevant top-level directory sizes, and `journalctl --disk-usage`. Check mount ownership and active processes before touching their data.
+   Check `/proc/<pid>/{cwd,exe,fd,maps}` from a script run with `bash`; zsh can abort on unmatched globs. Treat an empty result as valid only if the same scan finds a process known to be running.
 2. Create two checklists before mutations: an agent checklist for exact user-owned cleanup and a sudo checklist (`/tmp/ssd-storage-cleanup-sudo-todo.md`, or the current run's dated folder when one exists) for commands the user must run personally. Group the sudo checklist by application (apt, snap, journal, and so on), not by action. Each group is: inspect, dry-run if available, exact clean command, re-check. When the clean command depends on inspect output, mark it pending and name the output needed. Use `tail -n N`, not `tail -N`.
 3. State exact paths or cache managers, estimated reclaimable space, and exclusions. Do not start cleanup until the user explicitly confirms the reviewed checklist.
+   Before listing an item, inspect its contents and references. Call something a duplicate only after comparing versions and the commands it provides. If a later check contradicts the description the user approved, hold that item and ask again.
 4. Run only confirmed non-sudo items. Re-measure the affected path and `df -h /` after each item.
 5. Never request or handle a sudo password. Wait for the user to run the sudo checklist and review the output before the next recommendation.
 
@@ -81,7 +83,8 @@ Measure first. Include only relevant confirmed candidates in the checklist. The 
 
 | Candidate | Inspect | Clear only after confirmation |
 | --- | --- | --- |
-| npm cache | `npm cache verify` | `npm cache clean --force` |
+| npm cache | `du -sh ~/.npm/_cacache` | `npm cache clean --force`; does not clear `_npx` |
+| npx packages | List each `~/.npm/_npx/*/package.json` with its size; check running MCP servers | Remove only reviewed entries that no process uses |
 | Apt cache | `sudo du -x --max-depth=1 /var/cache \| sort -h` | `sudo apt autoclean`; use `sudo apt clean` only if all downloaded archives may go |
 | Docker build cache | `docker system df` | `docker builder prune -a` after confirming active workloads are unaffected |
 | System journal | `sudo journalctl --disk-usage` | `sudo journalctl --vacuum-size=<approved-size>` |
@@ -94,7 +97,7 @@ Measure first. Include only relevant confirmed candidates in the checklist. The 
 | System temporary files | `find /tmp -mindepth 1 -maxdepth 1 -mtime +30 -print`; inspect `/usr/lib/tmpfiles.d/tmp.conf` | Run `sudo systemd-tmpfiles --clean` only after review; this systemd version may not support a dry-run flag |
 | Go module cache | `du -sh $(go env GOMODCACHE)` | `go clean -modcache`, with no `go` process running |
 | Cargo registry | `du -sh ~/.cargo/registry/*` | Remove only `registry/src`, `registry/cache` and `git/checkouts`; keep `bin`, `registry/index` and `git/db`; no `cargo`, `rustc` or `napi` build running |
-| Bazel | `du -sh ~/.cache/bazel/_bazel_$USER/*`; check `ps` for `bazel` or a script driving it | `bazel shutdown`, then `bazel clean --expunge` in the owning workspace, only when no build is running |
+| Bazel | `du -sh ~/.cache/bazel/_bazel_$USER/*`; read `DO_NOT_BUILD_HERE` in each output base for its workspace; check `ps` for `bazel` or a script driving it | In that workspace, `bazel --output_base=<exact-path> clean --expunge`, only when no build is running; re-measure that path |
 | Minikube | `ls ~/.minikube`; `minikube status` | `minikube delete --all --purge` after the user confirms no cluster is needed |
 | Claude versions | `ls -la ~/.local/share/claude/versions`; `readlink -f ~/.local/bin/claude` | Remove only older version files; keep the one `claude` resolves to |
 
@@ -113,6 +116,8 @@ The standard policy is usually visible in `/usr/lib/tmpfiles.d/tmp.conf`. The `D
 ```bash
 find /tmp -mindepth 1 -maxdepth 1 -mtime +30 -print
 ```
+
+Age alone misses active logs and swarms of small entries. Also rank files and directories by size, and group entries by name prefix with count and total size. For a file that is still growing, find the process or environment variable that writes it and report that cause with the cleanup.
 
 `systemd-tmpfiles --clean` applies all configured cleanup policies. It is not a `/tmp`-only command. Some systemd versions do not provide a dry-run flag. Treat the age audit as the review step. Preserve active application, browser, agent, and model-server temporary paths.
 

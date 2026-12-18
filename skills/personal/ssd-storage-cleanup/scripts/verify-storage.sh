@@ -83,7 +83,8 @@ emit_path() {
 
 printf '{"type":"metadata","schema":"ssd-storage-cleanup/v1","script":"verify-storage.sh","scope":"initial","exhaustive":false,"note":"Starting inventory only; inspect additional large paths and application-specific caches."}\n'
 
-emit_path "npm_cache" "$HOME_DIR/.npm" "npm cache path"
+emit_path "npm_cache" "$HOME_DIR/.npm/_cacache" "npm cache path"
+emit_path "npx_packages" "$HOME_DIR/.npm/_npx" "npx packages; may be in use by MCP servers"
 emit_path "apt_cache" "/var/cache/apt" "unprivileged measurement; run sudo du for a complete audit"
 emit_path "pip_cache" "$HOME_DIR/.cache/pip" "pip cache path"
 emit_path "uv_cache" "$HOME_DIR/.cache/uv" "uv cache path"
